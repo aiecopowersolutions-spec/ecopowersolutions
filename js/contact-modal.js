@@ -202,7 +202,7 @@
       data.set(
         'Description',
         'Primary interest: ' + interest +
-        '\nUtility: BGE\n\n' +
+        '\n\n' +
         message
       );
 
