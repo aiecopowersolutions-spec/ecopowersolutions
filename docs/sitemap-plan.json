@@ -1,0 +1,188 @@
+[
+  {
+    "slug": "energy-audits",
+    "name": "Energy Audits",
+    "services": [
+      {
+        "slug": "home-energy-audits",
+        "name": "Home Energy Audits"
+      },
+      {
+        "slug": "bge-home-performance",
+        "name": "BGE Home Performance"
+      },
+      {
+        "slug": "blower-door-testing",
+        "name": "Blower Door Testing"
+      },
+      {
+        "slug": "thermal-imaging",
+        "name": "Thermal Imaging"
+      },
+      {
+        "slug": "duct-leakage-testing",
+        "name": "Duct Leakage Testing"
+      },
+      {
+        "slug": "new-construction-testing",
+        "name": "New Construction Energy Testing"
+      },
+      {
+        "slug": "combustion-safety-testing",
+        "name": "Combustion Safety Testing"
+      },
+      {
+        "slug": "ventilation-testing",
+        "name": "Ventilation Testing"
+      }
+    ]
+  },
+  {
+    "slug": "insulation",
+    "name": "Insulation",
+    "services": [
+      {
+        "slug": "attic-insulation",
+        "name": "Attic Insulation"
+      },
+      {
+        "slug": "blown-in-insulation",
+        "name": "Blown-In Insulation"
+      },
+      {
+        "slug": "insulation-removal-replacement",
+        "name": "Insulation Removal & Replacement"
+      },
+      {
+        "slug": "air-sealing",
+        "name": "Air Sealing"
+      },
+      {
+        "slug": "crawl-space-encapsulation",
+        "name": "Crawl Space Encapsulation"
+      },
+      {
+        "slug": "basement-insulation",
+        "name": "Basement Insulation"
+      },
+      {
+        "slug": "spray-foam-insulation",
+        "name": "Spray Foam Insulation"
+      },
+      {
+        "slug": "dense-pack-insulation",
+        "name": "Dense Pack Insulation"
+      }
+    ]
+  },
+  {
+    "slug": "hvac",
+    "name": "HVAC",
+    "services": [
+      {
+        "slug": "air-conditioning",
+        "name": "Air Conditioning"
+      },
+      {
+        "slug": "heating-systems",
+        "name": "Heating Systems"
+      },
+      {
+        "slug": "heat-pump-systems",
+        "name": "Heat Pump Systems"
+      },
+      {
+        "slug": "ductless-mini-splits",
+        "name": "Ductless Mini-Splits"
+      },
+      {
+        "slug": "heat-pump-water-heaters",
+        "name": "Heat Pump Water Heaters"
+      },
+      {
+        "slug": "home-electrification",
+        "name": "Home Electrification"
+      },
+      {
+        "slug": "smart-thermostats",
+        "name": "Smart Thermostats"
+      },
+      {
+        "slug": "repair-maintenance",
+        "name": "HVAC Repair & Maintenance"
+      },
+      {
+        "slug": "commercial-hvac-tune-ups",
+        "name": "Commercial HVAC Tune-Ups"
+      },
+      {
+        "slug": "ev-charging",
+        "name": "EV Charging Stations"
+      }
+    ]
+  },
+  {
+    "slug": "rebates-financing",
+    "name": "Rebates & Financing",
+    "services": [
+      {
+        "slug": "bge-home-performance-rebates",
+        "name": "BGE Home Performance Rebates"
+      },
+      {
+        "slug": "electrification-incentives",
+        "name": "Electrification Incentives"
+      },
+      {
+        "slug": "hvac-rebates",
+        "name": "HVAC Rebates"
+      },
+      {
+        "slug": "insulation-rebates",
+        "name": "Insulation Rebates"
+      },
+      {
+        "slug": "financing-options",
+        "name": "Financing Options"
+      },
+      {
+        "slug": "check-eligibility",
+        "name": "Check Your Eligibility"
+      }
+    ]
+  },
+  {
+    "slug": "about",
+    "name": "About Us",
+    "services": [
+      {
+        "slug": "our-company",
+        "name": "Our Company"
+      },
+      {
+        "slug": "our-team",
+        "name": "Our Team"
+      },
+      {
+        "slug": "licenses-certifications",
+        "name": "Licenses & Certifications"
+      },
+      {
+        "slug": "customer-reviews",
+        "name": "Customer Reviews"
+      },
+      {
+        "slug": "project-gallery",
+        "name": "Project Gallery"
+      },
+      {
+        "slug": "service-areas",
+        "name": "Service Areas"
+      },
+      {
+        "slug": "contact-us",
+        "name": "Contact Us"
+      }
+    ]
+  }
+]

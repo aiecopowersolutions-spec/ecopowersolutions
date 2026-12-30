@@ -24,17 +24,7 @@
           <div class="form-group form-group-full"><label for="address">Property address *</label><input autocomplete="street-address" id="address" name="Address - Street Address" maxlength="255" required type="text"></div>
           <div class="form-group"><label for="apartment">Apartment / unit (optional)</label><input autocomplete="address-line2" id="apartment" name="Address - Flat / House No./ Building / Apartment Name" maxlength="255" type="text"></div>
           <div class="form-group"><label for="zip">ZIP code *</label><input autocomplete="postal-code" id="zip" name="Address - Zip / Postal Code" maxlength="255" required type="text" inputmode="numeric"></div>
-          <div class="form-group form-group-full"><label for="interest">Primary interest</label><select id="interest" name="ecopowerInterest">
-            <option value="Home energy audit">Home energy audit</option>
-            <option value="Rebates and insulation">Rebates and insulation</option>
-            <option value="Air sealing">Air sealing</option>
-            <option value="Heat pump HVAC">Heat pump HVAC</option>
-            <option value="Heat pump water heater">Heat pump water heater</option>
-            <option value="Weatherization">Weatherization</option>
-            <option value="Commercial HVAC tune-up">Commercial HVAC tune-up</option>
-          <option value="Building Compliance Testing">Building Compliance Testing</option>
-            <option value="EV Charger Installation &amp; Repair">EV Charger Installation &amp; Repair</option>
-          </select></div>
+          <div class="form-group form-group-full"><label for="serviceCategory">Service category *</label><select id="serviceCategory" name="ecopowerCategory" required><option value="">Select a category</option><option value="energy-audits">Energy Audits</option><option value="insulation">Insulation &amp; Air Sealing</option><option value="hvac">HVAC</option><option value="rebates-financing">Rebates &amp; Financing</option><option value="other">Other</option></select></div><div class="form-group form-group-full"><label for="interest">Requested service</label><select id="interest" name="ecopowerInterest"><option value="">Select a service (optional)</option></select></div>
           <div class="form-group form-group-full"><label for="message">How can we help? *</label><textarea id="message" name="Description" placeholder="Tell us about your project, service needs, or testing requirements." required></textarea></div>
         </div>
         <div class="form-submit">

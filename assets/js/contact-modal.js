@@ -8,6 +8,25 @@
   var lastFocusedElement = null;
   var toastTimer = null;
 
+
+  var serviceOptions = {"energy-audits":["Home Energy Audits","BGE Home Performance","Blower Door Testing","Thermal Imaging","Duct Leakage Testing","New Construction Energy Testing","Combustion Safety Testing","Ventilation Testing"],"insulation":["Attic Insulation","Blown-In Insulation","Insulation Removal & Replacement","Air Sealing","Crawl Space Encapsulation","Basement Insulation","Spray Foam Insulation","Dense Pack Insulation"],"hvac":["Air Conditioning","Heating Systems","Heat Pump Systems","Ductless Mini-Splits","Heat Pump Water Heaters","Home Electrification","Smart Thermostats","HVAC Repair & Maintenance","Commercial HVAC Tune-Ups","EV Charging Stations"],"rebates-financing":["BGE Home Performance Rebates","Electrification Incentives","HVAC Rebates","Insulation Rebates","Financing Options","Check Your Eligibility"],"other":["General inquiry","Other service"]};
+  function populateServices(modal, preferred) {
+    var category = modal.querySelector('#serviceCategory');
+    var interest = modal.querySelector('#interest');
+    if (!category || !interest) return;
+    interest.replaceChildren(new Option('Select a service (optional)', ''));
+    (serviceOptions[category.value] || []).forEach(function(name){ interest.add(new Option(name,name)); });
+    if (preferred && (serviceOptions[category.value] || []).indexOf(preferred) !== -1) interest.value=preferred;
+  }
+  function preselect(modal, trigger) {
+    var category = modal.querySelector('#serviceCategory');
+    if (!category) return;
+    var requested = trigger && trigger.dataset.serviceCategory || document.body.dataset.serviceCategory;
+    var interest = trigger && trigger.dataset.serviceInterest || document.body.dataset.serviceInterest;
+    if (serviceOptions[requested]) category.value = requested;
+    populateServices(modal, interest);
+  }
+
   function getModal() {
     return document.getElementById('contactModal');
   }
@@ -18,9 +37,7 @@
 
     if (event) event.preventDefault();
 
-    var interestField = modal.querySelector('#interest');
-    var requestedInterest = document.body.dataset.serviceInterest;
-    if (interestField && requestedInterest) interestField.value = requestedInterest;
+    preselect(modal, event && event.target.closest('.open-contact'));
 
     lastFocusedElement = document.activeElement;
     modal.classList.add('open');
@@ -201,11 +218,14 @@
       var message = String(data.get('Description') || '').trim();
       var interest = String(data.get('ecopowerInterest') || '').trim();
 
+      var categoryField = form.querySelector('#serviceCategory');
+      var category = categoryField && categoryField.selectedOptions[0] ? categoryField.selectedOptions[0].text : '';
+      data.delete('ecopowerCategory');
       data.delete('ecopowerInterest');
 
       data.set(
         'Description',
-        'Primary interest: ' + interest +
+        'Service category: ' + category + '\nRequested service: ' + interest +
         '\n\n' +
         message
       );
@@ -308,6 +328,7 @@
 
           // Only close the popup after confirmed Zoho success.
           form.reset();
+          populateServices(getModal());
 
           if (status) {
             status.hidden = true;
@@ -367,6 +388,8 @@
       .then(function (html) {
         mount.outerHTML = html;
         initializeZohoForm();
+        var loadedModal = getModal();
+        if (loadedModal) { var category = loadedModal.querySelector('#serviceCategory'); if(category) category.addEventListener('change',function(){populateServices(loadedModal);}); preselect(loadedModal); }
 
         document.dispatchEvent(
           new Event('ecopower:contact-modal-ready')
