@@ -3,7 +3,7 @@
 (function () {
   'use strict';
 
-  var MODAL_URL = '/contact-modal';
+  var MODAL_URL = '/components/contact-modal.html';
   var FORM_ID = 'webform7281015000001697001';
   var lastFocusedElement = null;
   var toastTimer = null;
@@ -17,6 +17,10 @@
     if (!modal) return;
 
     if (event) event.preventDefault();
+
+    var interestField = modal.querySelector('#interest');
+    var requestedInterest = document.body.dataset.serviceInterest;
+    if (interestField && requestedInterest) interestField.value = requestedInterest;
 
     lastFocusedElement = document.activeElement;
     modal.classList.add('open');

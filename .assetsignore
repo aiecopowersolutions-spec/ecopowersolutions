@@ -5,3 +5,4 @@
 *.zip
 wrangler.jsonc
 .assetsignore
+docs/**

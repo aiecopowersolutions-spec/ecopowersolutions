@@ -6,7 +6,7 @@
   <meta name="description" content="Professional whole-home air sealing in Maryland with blower-door testing, thermal imaging, ventilation checks, and guidance on qualifying BGE Home Performance rebates.">
   <title>Professional Air Sealing in Maryland | EcoPower Solutions</title>
   <link href="/favicon.ico?v=1" rel="icon" sizes="any">
-  <link href="/favicon-32.png?v=1" rel="icon" sizes="32x32" type="image/png">
+  <link href="/favicon-32x32.png?v=1" rel="icon" sizes="32x32" type="image/png">
   <link href="/apple-touch-icon.png?v=1" rel="apple-touch-icon" sizes="180x180">
   <link rel="stylesheet" href="/assets/css/global.css">
   <link rel="stylesheet" href="/assets/css/brand.css">
@@ -14,11 +14,9 @@
   <link rel="stylesheet" href="/assets/css/pages/air-sealing.css">
   <link rel="stylesheet" href="/assets/css/service-end.css">
 </head>
-<body>
+<body data-service-interest="Air sealing">
   <div id="site-header-include"></div>
-  <script>
-    (function(){var mount=document.getElementById('site-header-include');fetch('/header').then(function(response){if(!response.ok)throw new Error('Header request failed: '+response.status);return response.text();}).then(function(html){mount.outerHTML=html;var menuToggle=document.getElementById('menuToggle'),mainNav=document.getElementById('mainNav');if(menuToggle&&mainNav){menuToggle.addEventListener('click',function(){var open=mainNav.classList.toggle('open');menuToggle.setAttribute('aria-expanded',String(open));});mainNav.querySelectorAll('a').forEach(function(link){link.addEventListener('click',function(){mainNav.classList.remove('open');menuToggle.setAttribute('aria-expanded','false');});});}var contactButton=document.querySelector('.site-header .open-contact');if(contactButton)contactButton.addEventListener('click',function(event){var modal=document.getElementById('contactModal');if(!modal)return;event.preventDefault();modal.classList.add('open');modal.setAttribute('aria-hidden','false');document.body.classList.add('modal-open');});}).catch(function(error){console.error('EcoPower shared header could not be loaded.',error);});}());
-  </script>
+  <script src="/assets/js/navigation.js"></script>
   <main>
     <section class="hero">
       <div class="container"><div class="hero-content"><span class="eyebrow eyebrow-light">Professional air sealing</span><h1>Stop drafts at the source.</h1><p>EcoPower finds and seals the hidden openings that let conditioned air escape and outdoor air enter—then verifies the improvement with testing.</p><div class="hero-actions"><a class="btn btn-primary open-contact" href="#contact">Schedule an Energy Audit</a><a class="btn btn-secondary" href="#process">See Our Process</a></div><div class="hero-proof"><span>Blower-door guided</span><span>Safety checked</span><span>Rebate supported</span></div></div></div>
@@ -33,14 +31,10 @@
     <section class="cta"><div class="container cta-grid"><div><h2>Find out where your home is leaking.</h2><p>Start with a whole-home energy audit. EcoPower will measure the problem, explain the priorities, and help identify qualifying improvement and rebate options.</p></div><a class="btn btn-primary open-contact" href="#contact">Schedule Your Energy Audit</a></div></section>
   </main>
   <footer class="site-footer"><div class="container"><div class="footer-main"><div class="footer-brand"><img src="/assets/images/branding/ecopower-wordmark-bordered.png" alt="EcoPower Solutions"><p>Maryland home energy audits, air sealing, insulation, electrification, and home-performance improvements.</p></div><div class="footer-col"><h2>Contact</h2><a href="tel:4109294254">410-929-4254</a><a href="mailto:info@ecopowersol.com">info@ecopowersol.com</a><span>1724 Woodlawn Drive, Suite 12B<br>Baltimore, MD 21207</span></div><div class="footer-col"><h2>Credentials</h2><span>BGE Energy Efficiency Participating Service Provider</span><span>BPI Certified</span><span>MHIC #129718</span></div></div><div class="footer-bottom">© <span id="year"></span> EcoPower Solutions. Participation in a utility program does not imply utility endorsement. Incentives and program rules may change.</div></div></footer>
-  <div class="modal-overlay" id="contactModal" aria-hidden="true"><section class="contact-modal" id="contact" role="dialog" aria-modal="true" aria-labelledby="contactTitle"><button class="modal-close" id="modalClose" type="button" aria-label="Close form">×</button><span class="eyebrow">Schedule an audit</span><h2 id="contactTitle">Tell us about your Maryland home.</h2><p>EcoPower will follow up to confirm your property, utility, service area, and next steps.</p><form action="https://formsubmit.co/info@ecopowersol.com" method="POST"><input name="_subject" type="hidden" value="New EcoPower Air Sealing Audit Request"><input name="_captcha" type="hidden" value="false"><div class="form-grid"><div class="form-group"><label for="firstName">First name *</label><input id="firstName" name="firstName" autocomplete="given-name" required></div><div class="form-group"><label for="lastName">Last name *</label><input id="lastName" name="lastName" autocomplete="family-name" required></div><div class="form-group"><label for="email">Email *</label><input id="email" name="email" type="email" autocomplete="email" required></div><div class="form-group"><label for="phone">Phone *</label><input id="phone" name="phone" type="tel" autocomplete="tel" required></div><div class="form-group form-group-full"><label for="address">Property address *</label><input id="address" name="address" autocomplete="street-address" required></div><div class="form-group"><label for="utility">Utility</label><select id="utility" name="utility"><option value="">Select utility</option><option>BGE</option><option>Pepco</option><option>Potomac Edison</option><option>Delmarva Power</option><option>SMECO</option><option>Other / Unsure</option></select></div><div class="form-group"><label for="interest">Primary interest</label><select id="interest" name="interest"><option selected>Air sealing</option><option>Home energy audit</option><option>Insulation</option><option>Electrification</option></select></div><div class="form-group form-group-full"><label for="message">How can we help? *</label><textarea id="message" name="message" placeholder="Tell us about drafts, uncomfortable rooms, high bills, or air-sealing concerns." required></textarea></div></div><div class="form-submit"><p class="form-note">Submitting this form does not guarantee program or rebate eligibility.</p><button class="btn btn-primary" type="submit">Request Your Audit</button></div></form></section></div>
-  <script>
-    document.getElementById('year').textContent=new Date().getFullYear();
-    var contactModal=document.getElementById('contactModal'),modalClose=document.getElementById('modalClose'),lastFocusedElement=null;
-    function openModal(event){if(event)event.preventDefault();lastFocusedElement=document.activeElement;contactModal.classList.add('open');contactModal.setAttribute('aria-hidden','false');document.body.classList.add('modal-open');setTimeout(function(){var field=contactModal.querySelector('input,select,textarea,button');if(field)field.focus();},20)}
-    function closeModal(){contactModal.classList.remove('open');contactModal.setAttribute('aria-hidden','true');document.body.classList.remove('modal-open');if(lastFocusedElement)lastFocusedElement.focus()}
-    document.querySelectorAll('.open-contact').forEach(function(button){button.addEventListener('click',openModal)});modalClose.addEventListener('click',closeModal);contactModal.addEventListener('click',function(event){if(event.target===contactModal)closeModal()});document.addEventListener('keydown',function(event){if(event.key==='Escape'&&contactModal.classList.contains('open'))closeModal()});
-  </script>
+  <div id="contact-modal-include"></div>
+<script src="/assets/js/contact-modal.js"></script>
+  
+<script src="/assets/js/main.js"></script>
 </body>
 </html>
 

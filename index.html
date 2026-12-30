@@ -6,8 +6,8 @@
 <meta content="EcoPower Solutions is a BGE participating Home Performance with ENERGY STAR contractor helping Maryland homeowners complete energy audits, identify improvements, and access available rebates." name="description"/>
 <title>EcoPower Solutions | BGE Home Energy Audits &amp; Rebates in Maryland</title>
 <link href="/favicon.ico?v=1" rel="icon" sizes="any"/>
-<link href="/favicon-32.png?v=1" rel="icon" sizes="32x32" type="image/png"/>
-<link href="/favicon-16.png?v=1" rel="icon" sizes="16x16" type="image/png"/>
+<link href="/favicon-32x32.png?v=1" rel="icon" sizes="32x32" type="image/png"/>
+<link href="/favicon-16x16.png?v=1" rel="icon" sizes="16x16" type="image/png"/>
 <link href="/apple-touch-icon.png?v=1" rel="apple-touch-icon" sizes="180x180"/>
 <link rel="stylesheet" href="/assets/css/global.css">
   <link rel="stylesheet" href="/assets/css/brand.css">
@@ -19,48 +19,7 @@
 </head>
 <body>
 <div id="site-header-include"></div>
-<script>
-  (function () {
-    var mount = document.getElementById('site-header-include');
-    fetch('/header')
-      .then(function (response) {
-        if (!response.ok) throw new Error('Header request failed: ' + response.status);
-        return response.text();
-      })
-      .then(function (html) {
-        mount.outerHTML = html;
-        var menuToggle = document.getElementById('menuToggle');
-        var mainNav = document.getElementById('mainNav');
-        if (menuToggle && mainNav) {
-          menuToggle.addEventListener('click', function () {
-            var open = mainNav.classList.toggle('open');
-            menuToggle.setAttribute('aria-expanded', String(open));
-          });
-          mainNav.querySelectorAll('a').forEach(function (link) {
-            link.addEventListener('click', function () {
-              mainNav.classList.remove('open');
-              menuToggle.setAttribute('aria-expanded', 'false');
-            });
-          });
-        }
-        var contactButton = document.querySelector('.site-header .open-contact');
-        if (contactButton) {
-          contactButton.addEventListener('click', function (event) {
-            var modal = document.getElementById('contactModal');
-            if (!modal) return;
-            event.preventDefault();
-            modal.classList.add('open');
-            modal.setAttribute('aria-hidden', 'false');
-            document.body.classList.add('modal-open');
-          });
-        }
-        document.dispatchEvent(new Event('ecopower:header-ready'));
-      })
-      .catch(function (error) {
-        console.error('EcoPower shared header could not be loaded.', error);
-      });
-  }());
-</script>
+<script src="/assets/js/navigation.js"></script>
 <div class="announcement">
 <div class="container announcement-inner">
 <span aria-hidden="true" class="announcement-dot"></span>
@@ -73,7 +32,7 @@
 <main>
 <section class="hero" id="top">
 <video autoplay="" class="hero-video" loop="" muted="" playsinline="" preload="metadata">
-<source src="videos/videoplayback (online-video-cutter.com)(1).mp4" type="video/mp4"/>
+<source src="/assets/videos/homepage-hero.mp4" type="video/mp4"/>
 </video>
 <div class="hero-overlay"></div>
 <div class="container hero-grid">
@@ -459,216 +418,11 @@ Eligibility and incentive amounts depend on the customer account, property, sele
 </footer>
 <!-- Shared contact modal -->
 <div id="contact-modal-include"></div>
-<script src="/js/contact-modal.js"></script>
-<script>
-    document.addEventListener('DOMContentLoaded', function () {
-      var menuToggle = document.getElementById('menuToggle');
-      var mainNav = document.getElementById('mainNav');
-      var footerYear = document.getElementById('footerYear');
-
-      if (footerYear) {
-        footerYear.textContent = new Date().getFullYear();
-      }
-
-      function closeMenu() {
-        if (!mainNav || !menuToggle) return;
-        mainNav.classList.remove('open');
-        menuToggle.setAttribute('aria-expanded', 'false');
-      }
-
-      if (menuToggle && mainNav) {
-        menuToggle.addEventListener('click', function () {
-          var isOpen = mainNav.classList.toggle('open');
-          menuToggle.setAttribute('aria-expanded', String(isOpen));
-        });
-
-        mainNav.querySelectorAll('a').forEach(function (link) {
-          link.addEventListener('click', closeMenu);
-        });
-      }
-
-      var revealElements = document.querySelectorAll('.reveal');
-      if ('IntersectionObserver' in window) {
-        var observer = new IntersectionObserver(function (entries) {
-          entries.forEach(function (entry) {
-            if (entry.isIntersecting) {
-              entry.target.classList.add('in-view');
-              observer.unobserve(entry.target);
-            }
-          });
-        }, { threshold: 0.12 });
-
-        revealElements.forEach(function (element) {
-          observer.observe(element);
-        });
-      } else {
-        revealElements.forEach(function (element) {
-          element.classList.add('in-view');
-        });
-      }
-
-
-      var credentialCarousel = document.querySelector('.credential-carousel');
-      if (credentialCarousel) {
-        var credentialTrack = credentialCarousel.querySelector('.credential-track');
-        var credentialGroup = credentialCarousel.querySelector('.credential-group');
-        var credentialPosition = 0;
-        var credentialLastFrame = performance.now();
-        var credentialPaused = false;
-        var credentialSpeed = 34;
-
-        function moveCredentials(frameTime) {
-          var elapsedSeconds = Math.min((frameTime - credentialLastFrame) / 1000, 0.05);
-          credentialLastFrame = frameTime;
-
-          if (!credentialPaused && credentialTrack && credentialGroup) {
-            var loopWidth = credentialGroup.getBoundingClientRect().width;
-
-            if (loopWidth > 0) {
-              credentialPosition += credentialSpeed * elapsedSeconds;
-
-              if (credentialPosition >= loopWidth) {
-                credentialPosition -= loopWidth;
-              }
-
-              credentialTrack.style.transform = 'translate3d(' + (-credentialPosition) + 'px, 0, 0)';
-            }
-          }
-
-          window.requestAnimationFrame(moveCredentials);
-        }
-
-        credentialCarousel.addEventListener('mouseenter', function () {
-          credentialPaused = true;
-        });
-
-        credentialCarousel.addEventListener('mouseleave', function () {
-          credentialPaused = false;
-          credentialLastFrame = performance.now();
-        });
-
-        credentialCarousel.addEventListener('focusin', function () {
-          credentialPaused = true;
-        });
-
-        credentialCarousel.addEventListener('focusout', function () {
-          credentialPaused = false;
-          credentialLastFrame = performance.now();
-        });
-
-        document.addEventListener('visibilitychange', function () {
-          credentialPaused = document.hidden;
-          credentialLastFrame = performance.now();
-        });
-
-        window.requestAnimationFrame(moveCredentials);
-      }
-
-      var reviewsShell = document.querySelector('.reviews-shell');
-      if (reviewsShell) {
-        var track = reviewsShell.querySelector('.reviews-track');
-        var slides = Array.from(reviewsShell.querySelectorAll('.review-slide'));
-        var prevButton = reviewsShell.querySelector('.reviews-prev');
-        var nextButton = reviewsShell.querySelector('.reviews-next');
-        var dotsContainer = reviewsShell.querySelector('.reviews-dots');
-        var currentIndex = 0;
-        var autoplayTimer = null;
-
-        function slidesPerView() {
-          return window.innerWidth > 680 ? 2 : 1;
-        }
-
-        function maxIndex() {
-          return Math.max(0, slides.length - slidesPerView());
-        }
-
-        function updateCarousel() {
-          if (!slides.length) return;
-          currentIndex = Math.min(currentIndex, maxIndex());
-          var slideWidth = slides[0].getBoundingClientRect().width;
-          track.style.transform = 'translateX(' + (-currentIndex * slideWidth) + 'px)';
-          dotsContainer.querySelectorAll('.reviews-dot').forEach(function (dot, index) {
-            dot.classList.toggle('active', index === currentIndex);
-          });
-        }
-
-        function buildDots() {
-          dotsContainer.innerHTML = '';
-          for (var i = 0; i <= maxIndex(); i += 1) {
-            (function (dotIndex) {
-              var dot = document.createElement('button');
-              dot.type = 'button';
-              dot.className = 'reviews-dot' + (dotIndex === currentIndex ? ' active' : '');
-              dot.setAttribute('aria-label', 'Go to review set ' + (dotIndex + 1));
-              dot.addEventListener('click', function () {
-                currentIndex = dotIndex;
-                updateCarousel();
-                restartAutoplay();
-              });
-              dotsContainer.appendChild(dot);
-            })(i);
-          }
-        }
-
-        function nextReview() {
-          currentIndex = currentIndex >= maxIndex() ? 0 : currentIndex + 1;
-          updateCarousel();
-        }
-
-        function previousReview() {
-          currentIndex = currentIndex <= 0 ? maxIndex() : currentIndex - 1;
-          updateCarousel();
-        }
-
-        function stopAutoplay() {
-          if (autoplayTimer) {
-            window.clearInterval(autoplayTimer);
-            autoplayTimer = null;
-          }
-        }
-
-        function startAutoplay() {
-          stopAutoplay();
-          autoplayTimer = window.setInterval(nextReview, 5000);
-        }
-
-        function restartAutoplay() {
-          startAutoplay();
-        }
-
-        if (nextButton) {
-          nextButton.addEventListener('click', function () {
-            nextReview();
-            restartAutoplay();
-          });
-        }
-
-        if (prevButton) {
-          prevButton.addEventListener('click', function () {
-            previousReview();
-            restartAutoplay();
-          });
-        }
-
-        reviewsShell.addEventListener('mouseenter', stopAutoplay);
-        reviewsShell.addEventListener('mouseleave', startAutoplay);
-        reviewsShell.addEventListener('focusin', stopAutoplay);
-        reviewsShell.addEventListener('focusout', startAutoplay);
-
-        window.addEventListener('resize', function () {
-          currentIndex = Math.min(currentIndex, maxIndex());
-          buildDots();
-          updateCarousel();
-        });
-
-        buildDots();
-        updateCarousel();
-        startAutoplay();
-      }
-    });
-  </script>
-	<script>window.$zoho=window.$zoho || {};$zoho.salesiq=$zoho.salesiq||{ready:function(){}}</script><script id="zsiqscript" src="https://salesiq.zohopublic.com/widget?wc=siq3a053fa58bf2510ea7cc0b8e5f96c1589f7a648ebd52223112302d849160a12a" defer></script>
+<script src="/assets/js/contact-modal.js"></script>
+<script src="/assets/js/homepage.js"></script>
+	<script src="/assets/js/salesiq.js"></script><script id="zsiqscript" src="https://salesiq.zohopublic.com/widget?wc=siq3a053fa58bf2510ea7cc0b8e5f96c1589f7a648ebd52223112302d849160a12a" defer></script>
 <script src="https://widgets.sociablekit.com/google-reviews/widget.js" defer></script>
+<script src="/assets/js/main.js"></script>
 </body>
 
 

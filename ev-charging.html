@@ -6,7 +6,7 @@
   <meta name="description" content="EV charger installation and repair in Maryland. Residential Level 2 chargers, commercial EV charging stations, diagnostics and maintenance. Request service today.">
   <title>EV Charger Installation &amp; Repair in Maryland | EcoPower Solutions</title>
   <link href="/favicon.ico?v=1" rel="icon" sizes="any">
-  <link href="/favicon-32.png?v=1" rel="icon" sizes="32x32" type="image/png">
+  <link href="/favicon-32x32.png?v=1" rel="icon" sizes="32x32" type="image/png">
   <link href="/apple-touch-icon.png?v=1" rel="apple-touch-icon" sizes="180x180">
   <link rel="stylesheet" href="/assets/css/global.css">
   <link rel="stylesheet" href="/assets/css/brand.css">
@@ -14,11 +14,9 @@
   <link rel="stylesheet" href="/assets/css/pages/ev-charging.css">
   <link rel="stylesheet" href="/assets/css/service-end.css">
 </head>
-<body>
+<body data-service-interest="EV Charger Installation &amp; Repair">
   <div id="site-header-include"></div>
-  <script>
-    (function(){var mount=document.getElementById('site-header-include');fetch('/header').then(function(response){if(!response.ok)throw new Error('Header request failed: '+response.status);return response.text();}).then(function(html){mount.outerHTML=html;var menuToggle=document.getElementById('menuToggle'),mainNav=document.getElementById('mainNav');if(menuToggle&&mainNav){menuToggle.addEventListener('click',function(){var open=mainNav.classList.toggle('open');menuToggle.setAttribute('aria-expanded',String(open));});mainNav.querySelectorAll('a').forEach(function(link){link.addEventListener('click',function(){mainNav.classList.remove('open');menuToggle.setAttribute('aria-expanded','false');});});}var contactButton=document.querySelector('.site-header .open-contact');if(contactButton)contactButton.addEventListener('click',function(event){var modal=document.getElementById('contactModal');if(!modal)return;event.preventDefault();modal.classList.add('open');modal.setAttribute('aria-hidden','false');document.body.classList.add('modal-open');});}).catch(function(error){console.error('EcoPower shared header could not be loaded.',error);});}());
-  </script>
+  <script src="/assets/js/navigation.js"></script>
   <main>
 <section class="hero"><div class="container"><div class="hero-content"><span class="eyebrow eyebrow-light">Residential &amp; commercial EV charging</span><h1>EV Charger Installation &amp; Repair in Maryland</h1><p>EcoPower Solutions offers professional electric vehicle charger installation, repair, and maintenance for homes and businesses throughout Maryland. Whether you need a home EV charging station, commercial chargers for your property, or help repairing an existing charging station, contact us today for reliable EV charging service.</p><div class="hero-actions"><a class="btn btn-primary open-contact" href="#contact">Request EV Charging Service</a><a class="btn btn-secondary" href="#services">Explore Our Services</a></div><div class="hero-proof"><span>Residential and commercial</span><span>Installation and repair</span><span>Project-specific solutions</span></div></div></div></section>
 <section class="section section-soft" id="services"><div class="container"><div class="section-heading"><span class="eyebrow">Electric vehicle charging services</span><h2>EV charging solutions for your property.</h2><p>From home charging to commercial station service, we help you get your electric vehicle charging equipment installed and working reliably.</p></div><div class="signal-grid"><article class="signal"><strong>Residential EV Charger Installation</strong><span>Install a home Level 2 charging station for convenient daily charging of electric and plug-in hybrid vehicles, subject to existing electrical capacity and site requirements.</span></article><article class="signal"><strong>Commercial EV Charging Station Installation</strong><span>Charging station installation for businesses, workplaces, apartment communities and commercial properties, based on site conditions and equipment requirements.</span></article><article class="signal"><strong>DC Fast Charger Installation</strong><span>High-power EV charging for qualifying commercial and fleet projects. Contact us to confirm equipment, site readiness and project scope.</span></article><article class="signal"><strong>EV Charging Station Repair &amp; Maintenance</strong><span>Troubleshooting, diagnostics, repairs and maintenance for existing residential and commercial EV charging equipment, subject to equipment compatibility and parts availability.</span></article></div></div></section>
@@ -29,12 +27,9 @@
 </main>
   <footer class="site-footer"><div class="container"><div class="footer-main"><div class="footer-brand"><img src="/assets/images/branding/ecopower-wordmark-bordered.png" alt="EcoPower Solutions"><p>Maryland home energy audits, air sealing, insulation, electrification, and home-performance improvements.</p></div><div class="footer-col"><h2>Contact</h2><a href="tel:4109294254">410-929-4254</a><a href="mailto:info@ecopowersol.com">info@ecopowersol.com</a><span>1724 Woodlawn Drive, Suite 12B<br>Baltimore, MD 21207</span></div><div class="footer-col"><h2>Credentials</h2><span>BGE Energy Efficiency Participating Service Provider</span><span>BPI Certified</span><span>MHIC #129718</span></div></div><div class="footer-bottom">© <span id="year"></span> EcoPower Solutions. Participation in a utility program does not imply utility endorsement. Incentives and program rules may change.</div></div></footer>
   <div id="contact-modal-include"></div>
-<script>
-document.getElementById('year').textContent=new Date().getFullYear();
-document.addEventListener('ecopower:contact-modal-ready',function(){var field=document.getElementById('interest');if(field)field.value='EV Charger Installation & Repair';});
-document.addEventListener('click',function(event){var trigger=event.target.closest('.open-contact');if(trigger){var field=document.getElementById('interest');if(field)field.value='EV Charger Installation & Repair';}},true);
-</script>
-<script src="/js/contact-modal.js"></script>
+
+<script src="/assets/js/contact-modal.js"></script>
+<script src="/assets/js/main.js"></script>
 </body>
 </html>
 

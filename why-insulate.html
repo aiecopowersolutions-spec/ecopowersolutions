@@ -12,7 +12,7 @@
   <title>Home Insulation Services in Maryland | EcoPower Solutions</title>
 
   <link href="/favicon.ico?v=1" rel="icon" sizes="any">
-  <link href="/favicon-32.png?v=1" rel="icon" sizes="32x32" type="image/png">
+  <link href="/favicon-32x32.png?v=1" rel="icon" sizes="32x32" type="image/png">
   <link href="/apple-touch-icon.png?v=1" rel="apple-touch-icon" sizes="180x180">
 
   <link rel="stylesheet" href="/assets/css/global.css">
@@ -24,68 +24,7 @@
 
   <div id="site-header-include"></div>
 
-  <script>
-    (function () {
-      var mount = document.getElementById("site-header-include");
-
-      fetch("/header")
-        .then(function (response) {
-          if (!response.ok) {
-            throw new Error("Header request failed: " + response.status);
-          }
-
-          return response.text();
-        })
-        .then(function (html) {
-          mount.outerHTML = html;
-
-          var menuToggle = document.getElementById("menuToggle");
-          var mainNav = document.getElementById("mainNav");
-
-          if (menuToggle && mainNav) {
-            menuToggle.addEventListener("click", function () {
-              var open = mainNav.classList.toggle("open");
-
-              menuToggle.setAttribute(
-                "aria-expanded",
-                String(open)
-              );
-
-              menuToggle.setAttribute(
-                "aria-label",
-                open
-                  ? "Close navigation"
-                  : "Open navigation"
-              );
-            });
-
-            mainNav
-              .querySelectorAll("a")
-              .forEach(function (link) {
-                link.addEventListener("click", function () {
-                  mainNav.classList.remove("open");
-
-                  menuToggle.setAttribute(
-                    "aria-expanded",
-                    "false"
-                  );
-
-                  menuToggle.setAttribute(
-                    "aria-label",
-                    "Open navigation"
-                  );
-                });
-              });
-          }
-        })
-        .catch(function (error) {
-          console.error(
-            "EcoPower shared header could not be loaded.",
-            error
-          );
-        });
-    })();
-  </script>
+  <script src="/assets/js/navigation.js"></script>
 
   <main>
 
@@ -979,16 +918,11 @@
   <!-- Shared contact modal -->
   <div id="contact-modal-include"></div>
 
-  <script src="/js/contact-modal.js"></script>
+  <script src="/assets/js/contact-modal.js"></script>
 
 
-  <script>
-    var year = document.getElementById("year");
+  
 
-    if (year) {
-      year.textContent = new Date().getFullYear();
-    }
-  </script>
-
+<script src="/assets/js/main.js"></script>
 </body>
 </html>
