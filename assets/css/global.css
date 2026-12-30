@@ -1,0 +1,4 @@
+/* Shared interaction foundations for every full website page. */
+html { scroll-behavior: smooth; }
+body.modal-open { overflow: hidden; }
+button { cursor: pointer; }

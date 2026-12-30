@@ -1,0 +1,2 @@
+
+    .hero::before{content:"";position:absolute;inset:0;z-index:-2;background:radial-gradient(ellipse at 80% 40%,#1a4d8f,transparent 65%),#071a30}

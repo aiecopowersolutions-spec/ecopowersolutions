@@ -1,0 +1,12 @@
+/* Existing EcoPower brand tokens shared by the navy/green page family. */
+:root {
+  --navy: #0c2748;
+  --navy-deep: #071a30;
+  --blue: #1a4d8f;
+  --blue-pale: #eaf2fb;
+  --green: #10b981;
+  --ink: #102033;
+  --muted: #5f6f82;
+  --line: #dfe7ef;
+  --container: 1180px;
+}
