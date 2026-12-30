@@ -1,0 +1,19 @@
+/* Reusable layouts for new pages; existing pages remain unchanged. */
+.ep-template .ep-page-hero{background:var(--navy-deep);color:#fff;padding:72px 0}
+.ep-template .ep-hero-grid{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center}
+.ep-template .ep-hero-grid h1{font-size:clamp(2rem,4vw,3.6rem);line-height:1.12;margin:12px 0 18px}
+.ep-template .ep-hero-grid p{margin-bottom:24px;max-width:62ch}
+.ep-template .ep-hero-grid img{width:100%;height:auto;aspect-ratio:16/11;object-fit:cover;border-radius:18px}
+.ep-template .ep-service-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:28px}
+.ep-template .ep-service-card{border:1px solid var(--line);border-radius:18px;overflow:hidden;padding:20px;box-shadow:var(--shadow)}
+.ep-template .ep-service-card img{width:100%;height:auto;aspect-ratio:8/5;object-fit:cover;border-radius:12px}
+.ep-template .ep-service-card h3{margin:14px 0 8px}
+.ep-template .ep-service-card a,.ep-template .ep-content a{color:var(--blue);text-decoration:underline}
+.ep-template .ep-content{max-width:850px}
+.ep-template .ep-content h2{margin:28px 0 12px}
+.ep-template .ep-content p{margin:0 0 16px}
+.ep-template .ep-content ul,.ep-template .ep-content ol{padding-left:1.5rem}
+.ep-template .ep-content details{border:1px solid var(--line);border-radius:12px;padding:16px;margin:12px 0}
+.ep-template .ep-content summary{cursor:pointer;font-weight:700}
+@media(max-width:900px){.ep-template .ep-hero-grid{grid-template-columns:1fr;gap:24px}.ep-template .ep-service-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.ep-template .ep-page-hero{padding:48px 0}.ep-template .ep-service-grid{grid-template-columns:1fr}}
