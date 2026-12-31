@@ -178,7 +178,7 @@
     form.dataset.ecopowerBound = 'true';
 
     // Zoho CRM Webform tracking.
-    // Do not load a second Zoho SalesIQ widget.
+
     loadExternalScript(
       'https://crm.zohopublic.com/crm/WebFormServlet?rid=b807969c03b4e91dc89c58e9fe425936c941dd10aec4c128ed3cffd28d50970d',
       'ecopower-zoho-webform-servlet'
@@ -229,35 +229,6 @@
         '\n\n' +
         message
       );
-
-      // Connect the existing SalesIQ visitor where available.
-      // This does NOT install or initialize another chat widget.
-      try {
-        if (
-          window.$zoho &&
-          window.$zoho.salesiq &&
-          window.$zoho.salesiq.visitor
-        ) {
-          var visitor = window.$zoho.salesiq.visitor;
-          var first = String(data.get('First Name') || '');
-          var last = String(data.get('Last Name') || '');
-
-          if (typeof visitor.name === 'function') {
-            visitor.name((first + ' ' + last).trim());
-          }
-
-          if (typeof visitor.email === 'function') {
-            visitor.email(email);
-          }
-
-          if (typeof visitor.uniqueid === 'function') {
-            var visitorId = visitor.uniqueid();
-            if (visitorId) data.set('LDTuvid', visitorId);
-          }
-        }
-      } catch (err) {
-        console.warn('SalesIQ visitor linking unavailable:', err);
-      }
 
       submitButton.disabled = true;
 
