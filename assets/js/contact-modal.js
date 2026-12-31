@@ -326,6 +326,9 @@
             console.warn('Zoho post-submit tracking unavailable:', err);
           }
 
+          // Count only the existing confirmed-success response, never form contents.
+          if (window.EcoPowerAnalytics) window.EcoPowerAnalytics.track("generate_lead");
+
           // Only close the popup after confirmed Zoho success.
           form.reset();
           populateServices(getModal());
