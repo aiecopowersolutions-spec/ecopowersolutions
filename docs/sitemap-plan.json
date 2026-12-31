@@ -8,10 +8,6 @@
         "name": "Home Energy Audits"
       },
       {
-        "slug": "bge-home-performance",
-        "name": "BGE Home Performance"
-      },
-      {
         "slug": "blower-door-testing",
         "name": "Blower Door Testing"
       },
@@ -126,8 +122,8 @@
     "name": "Rebates & Financing",
     "services": [
       {
-        "slug": "bge-home-performance-rebates",
-        "name": "BGE Home Performance Rebates"
+        "slug": "bge-home-performance",
+        "name": "BGE Home Performance"
       },
       {
         "slug": "electrification-incentives",
